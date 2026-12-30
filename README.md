@@ -10,11 +10,19 @@ The screenshot shows a test card in the Premium cinema theme. The theme picker a
 
 ## Get started on Linux Mint
 
+**Check Mamad before you open this workflow.** It uses **MAGI-2 Home Scenes** and **MAGI-2 Home Save Scene**. Both arrived in [Mamad 2.8.0](https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/commit/7736865474ec2e67a15241d75b6765f92361a742). We tested 2.8.2, 2.8.3 and [2.8.5](https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/tree/28c93533a074bc9b5039bdd48256137a3ac44224).
+
 1. Install [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 0.50.0 or a compatible build. Install [MAGI-2 Mamad](https://github.com/mamad8c/ComfyUI-MAGI2-Mamad), [Director Chat](https://github.com/elgalardi/ComfyUI-Director-Chat) and [Resolution Selector Live](https://github.com/NikoDemon80/resolution-selector-live). Use the installation instructions for each dependency. Director Chat uses FFmpeg for clip frames and video references.
 2. Extract the **release ZIP** into your ComfyUI `custom_nodes` folder. Check that the path ends in `custom_nodes/ComfyUI-TakesFromTheCrypt-MAGI2/__init__.py`. Keep that folder name for updates. No extra pip packages are needed for this console.
 3. Check the local files below. The pack contains code and one clean workflow. It does not contain model weights or install the dependencies for you.
 4. Start or restart ComfyUI and refresh the browser. Drag **Takes from the Crypt - MAGI2 - Pine - Linux Mint.json** from the pack’s `example_workflows` folder onto the canvas. Open **Focus console** on the burgundy Director node.
 5. Choose **New film**, enter a name and leave **Auto** at **0** for your first scene. For an exact caption you already have, use **Paste prompt**. Otherwise start the local writer and press **Prompt**.
+
+### When ComfyUI reports two missing Mamad nodes
+
+If **Missing Node Packs** lists only `MAGI2HomeScenes` and `MAGI2HomeSaveScene`, update the existing **ComfyUI-MAGI2-Mamad** pack in the ComfyUI installation you run. Restart that instance, hard-refresh the browser with **Ctrl+Shift+R** and reopen the same JSON. Keep the existing models. The Crypt updater only updates this console.
+
+If the pair is still missing, search the node menu for **MAGI-2 Home Scenes**. Check the ComfyUI startup log for the loaded `ComfyUI-MAGI2-Mamad` version and a warning that ComfyUI’s own KSampler nodes are unavailable. [Mamad loads the scene module separately](https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/28c93533a074bc9b5039bdd48256137a3ac44224/__init__.py#L10-L15), so its model loader can appear even if the scene module fails. Include that warning and the version when reporting a problem.
 
 ### Pine’s setup
 
@@ -70,7 +78,9 @@ The writer builds the stable scene description and the timed action, camera, con
 
 ## Films, The Crypt and assembly
 
-**Films** opens and renames projects. **Remove scene** hides a scene and all its takes. **The Crypt** restores it in place and shows disk usage. Changing a parent flags dependent continuations through the next cut. Select the original take again or render the affected scenes before assembling.
+**New film** creates a project on disk. To resume after a restart, open the MAGI-2 workflow, click **Films**, then **Open** beside the project. Its chat, scene settings and selected takes return. Use **The Crypt → Rename** to change its name. H3 and MAGI-2 have separate film libraries.
+
+**Remove scene** hides a scene and all its takes. **The Crypt** restores it in place and shows disk usage. Changing a parent flags dependent continuations through the next cut. Select the original take again or render the affected scenes before assembling.
 
 Choose **Assemble** to join the selected takes with sound. The default export is a clean MP4. Workflow metadata from the last selected take and a separate prompts file are opt-in. Review metadata before sharing as it can include private settings, captions, names and media paths. Existing filenames are preserved.
 
