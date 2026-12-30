@@ -1,0 +1,39 @@
+{
+  "name": "ComfyUI-TakesFromTheCrypt-MAGI2",
+  "version": "1.0.0",
+  "node_ids": [
+    "TFTC_MAGI2_Director"
+  ],
+  "managed": [
+    "__init__.py",
+    "src/__init__.py",
+    "src/nodes.py",
+    "src/writer.py",
+    "src/library.py",
+    "src/assets.py",
+    "src/media.py",
+    "src/install.py",
+    "web/console.js",
+    "web/cards.js",
+    "web/extension.js",
+    "web/live.js",
+    "web/preview_panel.js",
+    "web/model.js",
+    "web/styles.js",
+    "web/ui_helpers.js",
+    "web/view.js",
+    "pyproject.toml",
+    "LICENSE",
+    "LICENSE-Director-Chat.txt",
+    "README.md",
+    "docs/COMPATIBILITY.md",
+    "src/bridge.py",
+    "src/caption.py",
+    "src/scenes.py",
+    "web/timeline.js",
+    "tm2-pack.json",
+    "Update-TakesFromTheCrypt-MAGI2.py",
+    "example_workflows/Takes from the Crypt - MAGI2 - Pine - Linux Mint.json",
+    "docs/console.png"
+  ]
+}

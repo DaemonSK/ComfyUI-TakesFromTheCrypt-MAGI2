@@ -1,0 +1,9 @@
+[groups.nodes]
+paths = ["__init__.py", "src/*.py"]
+python_tests = ["tests/test_nodes.py"]
+frontend_tests = []
+
+[groups.frontend]
+paths = ["web/*.js"]
+python_tests = []
+frontend_tests = ["tests/test_ui.mjs"]

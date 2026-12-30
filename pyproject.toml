@@ -1,0 +1,19 @@
+[project]
+name = "comfyui-takesfromthecrypt-magi2"
+version = "1.0.0"
+description = "The Pines Director Console for local MAGI-2 films in ComfyUI"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.comfy]
+DisplayName = "Takes from the Crypt · MAGI-2"
+
+[project.urls]
+Repository = "https://github.com/DaemonSK/ComfyUI-TakesFromTheCrypt-MAGI2"
+Issues = "https://github.com/DaemonSK/ComfyUI-TakesFromTheCrypt-MAGI2/issues"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
